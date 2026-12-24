@@ -1,0 +1,27 @@
+# Development Dockerfile with hot reload
+FROM node:18-alpine
+
+# Setup pnpm
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN npm install -g pnpm@10
+
+WORKDIR /app
+
+# Copy dependency files and install
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --no-frozen-lockfile
+
+# Copy all source files
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Set environment variables for development
+ENV NODE_ENV=development
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV WATCHPACK_POLLING=true
+
+# Start Next.js dev server with polling for file changes
+CMD ["pnpm", "run_dev"]

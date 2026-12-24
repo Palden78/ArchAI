@@ -1,0 +1,67 @@
+{
+  // Files to include in type checking
+  "include": [
+    "next-env.d.ts", 
+    "**/*.ts", 
+    "**/*.tsx", 
+    ".next/types/**/*.ts", 
+    "next.config.js"
+  ],
+  
+  // Exclude node_modules from type checking
+  "exclude": ["node_modules"],
+
+  "compilerOptions": {
+    // Path aliases for easier imports
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    // Preserve JSX for Next.js processing
+    "jsx": "preserve",
+
+    // Enable incremental compilation
+    "incremental": true,
+
+    // Skip checking library declarations for speed
+    "skipLibCheck": true,
+
+    // Include DOM APIs and latest ES features
+    "lib": ["dom", "dom.iterable", "esnext"],
+
+    // Use bundler module resolution
+    "moduleResolution": "bundler",
+
+    // Target ES2017 for broad compatibility
+    "target": "ES2017",
+
+    // Don't emit files (Next.js handles compilation)
+    "noEmit": true,
+
+    // Allow mixing JS and TS files
+    "allowJs": true,
+
+    // Use ESNext modules
+    "module": "esnext",
+
+    // Next.js plugin for enhanced TypeScript support
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+
+    // Allow JSON imports
+    "resolveJsonModule": true,
+
+    // Enable strict type checking
+    "strict": true,
+
+    // Isolate modules for independent transpilation
+    "isolatedModules": true,
+
+    // Enable module interop
+    "esModuleInterop": true,
+    
+    
+  },
+}

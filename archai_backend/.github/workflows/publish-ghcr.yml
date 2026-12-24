@@ -1,0 +1,67 @@
+name: Publish Backend Image
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: archai-backend
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate version consistency
+        shell: bash
+        run: |
+          set -euo pipefail
+          REF_TAG="${GITHUB_REF_NAME:-}"
+          if [[ -z "$REF_TAG" ]]; then
+            echo "No git tag found in ref name."
+            exit 1
+          fi
+
+          TAG_VERSION="${REF_TAG#v}"
+          API_VERSION="$(grep -Eo 'version="[0-9]+\.[0-9]+\.[0-9]+"' main.py | head -n1 | cut -d'"' -f2)"
+          PROJECT_VERSION="$(grep -E '^version = "[0-9]+\.[0-9]+\.[0-9]+"$' pyproject.toml | head -n1 | cut -d'"' -f2)"
+
+          echo "tag version: ${TAG_VERSION}"
+          echo "fastapi version: ${API_VERSION}"
+          echo "pyproject version: ${PROJECT_VERSION}"
+
+          [[ "$TAG_VERSION" == "$API_VERSION" ]] || { echo "Tag and FastAPI version mismatch."; exit 1; }
+          [[ "$TAG_VERSION" == "$PROJECT_VERSION" ]] || { echo "Tag and pyproject version mismatch."; exit 1; }
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=tag
+            type=raw,value=latest
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

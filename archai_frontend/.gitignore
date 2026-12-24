@@ -1,0 +1,36 @@
+# TypeScript
+next-env.d.ts
+*.tsbuildinfo
+
+# Dependencies
+!.yarn/patches
+.yarn/*
+!.yarn/plugins
+.pnp.*
+/.pnp
+!.yarn/versions
+!.yarn/releases
+
+#Build artefacts
+/node_modules
+/.next/
+
+
+/out/
+# Environment files
+.env
+# Build artifacts
+/build
+# OS generated files
+.DS_Store
+
+# Debugging logs
+yarn-debug.log*
+yarn-error.log*
+npm-debug.log*
+.pnpm-debug.log*
+
+
+.vercel
+
+command.txt

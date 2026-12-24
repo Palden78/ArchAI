@@ -1,0 +1,15 @@
+services:
+  nginx:
+    image: nginx:stable
+    container_name: archai_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - archai_network
+    restart: unless-stopped
+
+networks:
+  archai_network:
+    external: true

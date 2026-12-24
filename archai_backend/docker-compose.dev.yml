@@ -1,0 +1,17 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: archai-backend:dev
+
+    volumes:
+      - .:/app
+      - /app/.venv
+      - ./data/logs:/app/logs
+    env_file:
+      - .env
+    environment:
+      ENV: development
+    command: >
+      sh -c "uvicorn main:app --host 0.0.0.0 --port 23330 --reload"

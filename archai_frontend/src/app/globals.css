@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 34 40% 92%;            /* warm parchment base */
+    --foreground: 30 25% 20%;            /* dark brown text */
+    --card: 35 35% 88%;                  /* light sand */
+    --card-foreground: 30 25% 20%;       /* readable earthy contrast */
+    --popover: 35 35% 88%;               /* matches card */
+    --popover-foreground: 30 25% 20%;
+
+    --primary: 25 55% 45%;               /* terracotta / clay */
+    --primary-foreground: 40 30% 95%;    /* light cream text on clay */
+
+    --secondary: 45 20% 65%;             /* muted beige / limestone */
+    --secondary-foreground: 30 25% 20%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 40 15% 70%;                 /* faded sand tone */
+    --muted-foreground: 30 15% 40%;
+
+    --destructive: 0 45% 40%;            /* earthy red for warnings */
+    --destructive-foreground: 40 30% 95%;
+
+    --border: 40 20% 70%;                /* subtle sand border */
+    --input: 40 20% 70%;
+    --ring: 25 40% 45%;                  /* clay highlight ring */
+
+    --chart-1: 25 50% 50%;               /* clay orange */
+    --chart-2: 160 25% 40%;              /* mossy green */
+    --chart-3: 45 25% 55%;               /* golden sand */
+    --chart-4: 10 30% 35%;               /* dark soil brown */
+    --chart-5: 0 35% 45%;                /* deep brick red */
+
+    --kBCard : 36 62% 87%;
+    --kBCardBorder : 40 20% 70%;
+    --kBCardIconBG : 25 55% 85%;
+    --kBCardIconBGOutline : 25 55% 45%;
+    --kBCount : 30 25% 20%;
+    --kBText: 30 15% 35%;
+    --kBLinkColorNormal: 25 55% 45%; 
+    --kBLinkColorHover: 25 60% 35%;
+
+    --chatCardIconBg: 160 25% 85%;
+    --chatCardIconBgOutline: 160 25% 40%;
+    --chatCount: 30 25% 20%;
+    --chatText: 30 15% 35%;
+    --chatLinkColorNormal: 160 25% 40%;
+    --chatLinkColorHover: 160,25%,30%;
+
+    --navBar: 36 62% 87%;
+    --documentStoreTitle : 160 25% 85%;
+    --noDocuments : 54 68.6% 85.9%;
+
+  }
+
+  .dark {
+  --background: 230 18% 9%;
+  --foreground: 220 20% 92%;
+
+  --card: 228 16% 12%;
+  --card-foreground: 220 20% 92%;
+
+  --popover: 228 16% 12%;
+  --popover-foreground: 220 20% 92%;
+
+  --primary: 210 90% 72%;
+  --primary-foreground: 230 20% 12%;
+
+  --secondary: 225 14% 20%;
+  --secondary-foreground: 220 20% 92%;
+
+  --muted: 225 14% 20%;
+  --muted-foreground: 220 12% 60%;
+
+  --accent: 215 18% 24%;
+  --accent-foreground: 220 20% 92%;
+
+  --destructive: 0 55% 38%;
+  --destructive-foreground: 220 20% 92%;
+
+  --border: 225 14% 22%;
+  --input: 225 14% 22%;
+  --ring: 210 90% 72%;
+
+  --chart-1: 200 85% 55%;
+  --chart-2: 155 55% 48%;
+  --chart-3: 35 75% 60%;
+  --chart-4: 275 60% 65%;
+  --chart-5: 355 70% 60%;
+
+  --kBCard : 228 16% 12%;
+  --kBCardBorder : 220 20% 30%;
+  --kBCardIconBG : 210 90% 8.6%;
+  --kBCardIconBGOutline : 210 90% 72%;
+  --kBCount : 210 90% 96.7%;
+  --kBText: 210 90% 96.7%;
+  --kBLinkColorNormal: 210 90% 72%;
+  --kBLinkColorHover: 210 90% 89.8%;
+
+  --chatCardIconBg: 210 90% 8.6%;
+  --chatCardIconBgOutline: 210 90% 72%;
+  --chatCount: 210 90% 96.7%;
+  --chatText: 210 90% 96.7%;
+  --chatLinkColorNormal: 210 90% 72%;
+  --chatLinkColorHover: 210 90% 89.8%;
+
+  --navBar: 225 14% 20%;
+  --documentStoreTitle : 206 32.5% 34.6%;
+  --noDocuments: 251 32.5% 34.6%;
+
+}
+
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+
+
