@@ -11,6 +11,34 @@ ArchAI is a full-stack archaeological research and education assistant built aro
 - **Web Search Fallback** — Integrates Tavily for live web lookup when information is not present in indexed document stores.
 - **Document Store Management** — Organize uploaded PDFs into scoped document stores, search chunks directly, and bind stores to conversations.
 
+## Screenshots
+
+### Create a Scoped Document Store
+
+Create focused collections for a research topic so retrieval stays within the most relevant archaeological literature.
+
+![Create a document store for Sasanian and Parthian archaeology](docs/screenshots/create-document-store.png)
+
+### Upload and Process Archaeological Literature
+
+Queue multiple ZIP archives for ingestion, then track the resulting documents and their processing status in the selected store.
+
+![Queue multiple ZIP archives for document ingestion](docs/screenshots/bulk-document-upload.png)
+
+![Processed documents linked to a document store](docs/screenshots/processed-document-store.png)
+
+### Ask Citation-Grounded Questions
+
+Search the indexed literature in natural language and inspect the source text and extracted metadata behind an answer.
+
+![A literature answer with its citation metadata open](docs/screenshots/cited-literature-answer.png)
+
+### Query Structured Finding Records
+
+Ask natural-language questions about archaeological finding records and receive readable answers backed by database results.
+
+![Natural-language queries over structured archaeological finding records](docs/screenshots/structured-findings-query.png)
+
 ## Tech Stack
 
 | Layer | Technologies |
